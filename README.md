@@ -1,6 +1,6 @@
 # Paizo Store Pagination Override
 
-A Firefox WebExtension that allows you to customize the number of products displayed per page on the Paizo store (store.paizo.com). Instead of the default 12 products per page, you can set any number between 1 and 100.
+A browser extension (Firefox & Chrome compatible) that allows you to customize the number of products displayed per page on the Paizo store (store.paizo.com). Instead of the default 12 products per page, you can set any number between 1 and 100.
 
 ## Features
 
@@ -12,13 +12,22 @@ A Firefox WebExtension that allows you to customize the number of products displ
 
 ## Installation
 
-### From Source
+### Firefox
 
 1. Clone or download this repository
 2. Open Firefox and navigate to `about:debugging`
 3. Click "This Firefox" in the left sidebar
 4. Click "Load Temporary Add-on..."
 5. Navigate to the extension directory and select `manifest.json`
+6. The extension should now be loaded and active
+
+### Chrome / Chromium / Edge
+
+1. Clone or download this repository
+2. Open Chrome and navigate to `chrome://extensions/`
+3. Enable "Developer mode" (toggle in the top-right corner)
+4. Click "Load unpacked"
+5. Navigate to the extension directory and select it
 6. The extension should now be loaded and active
 
 ### Generating Icons
@@ -37,7 +46,7 @@ Alternatively, if you have ImageMagick installed, you can run:
 ## Usage
 
 1. Navigate to any page on [store.paizo.com](https://store.paizo.com)
-2. Click the extension icon in the Firefox toolbar
+2. Click the extension icon in the browser toolbar
 3. Enter your desired number of products per page (1-100)
 4. Click "Save"
 5. Refresh the page to see the changes take effect
@@ -65,6 +74,7 @@ The extension looks for common pagination parameter names:
 paizo-pagination/
 ├── manifest.json              # Extension manifest (Manifest V3)
 ├── background.js             # Service worker for request interception
+├── content.js                # Content script for fetch/XHR interception
 ├── popup/
 │   ├── popup.html            # Popup UI
 │   ├── popup.js              # Popup logic and storage
@@ -93,7 +103,15 @@ The extension requires the following permissions:
 
 ### Testing
 
-1. Load the extension in Firefox using `about:debugging`
+**Firefox:**
+1. Load the extension using `about:debugging`
+2. Navigate to `https://store.paizo.com`
+3. Open the browser console (F12) to see any debug messages
+4. Test with different pagination values
+5. Verify that the correct number of products are displayed
+
+**Chrome/Chromium/Edge:**
+1. Load the extension using `chrome://extensions/` (Developer mode)
 2. Navigate to `https://store.paizo.com`
 3. Open the browser console (F12) to see any debug messages
 4. Test with different pagination values
@@ -102,15 +120,17 @@ The extension requires the following permissions:
 ### Debugging
 
 - Check the browser console for any error messages
-- Use Firefox's extension debugging tools in `about:debugging`
-- The background script logs to the browser console (accessible via "Inspect" in about:debugging)
+- **Firefox**: Use extension debugging tools in `about:debugging` → "Inspect" button
+- **Chrome**: Use extension debugging tools in `chrome://extensions/` → "Service worker" link or "Inspect views: popup"
+- The background script logs to the browser console
 
 ## Troubleshooting
 
 **Extension not working:**
 - Make sure you've saved your preference in the popup
 - Refresh the page after changing settings
-- Check that the extension is enabled in `about:addons`
+- **Firefox**: Check that the extension is enabled in `about:addons`
+- **Chrome**: Check that the extension is enabled in `chrome://extensions/`
 
 **Wrong number of products displayed:**
 - The Paizo store might use different parameter names than expected
