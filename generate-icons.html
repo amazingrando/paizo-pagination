@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Icon Generator</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      padding: 20px;
+      max-width: 800px;
+      margin: 0 auto;
+    }
+    canvas {
+      border: 1px solid #ccc;
+      margin: 10px;
+      display: block;
+    }
+    .icon-set {
+      margin: 20px 0;
+    }
+    button {
+      padding: 10px 20px;
+      margin: 5px;
+      background: #0066cc;
+      color: white;
+      border: none;
+      border-radius: 4px;
+      cursor: pointer;
+    }
+    button:hover {
+      background: #0052a3;
+    }
+  </style>
+</head>
+<body>
+  <h1>Paizo Store Pagination Extension - Icon Generator</h1>
+  <p>Click the buttons below to download icons at different sizes.</p>
+  
+  <div class="icon-set">
+    <h2>16x16</h2>
+    <canvas id="icon16" width="16" height="16"></canvas>
+    <button onclick="downloadIcon(16)">Download 16x16</button>
+  </div>
+  
+  <div class="icon-set">
+    <h2>48x48</h2>
+    <canvas id="icon48" width="48" height="48"></canvas>
+    <button onclick="downloadIcon(48)">Download 48x48</button>
+  </div>
+  
+  <div class="icon-set">
+    <h2>96x96</h2>
+    <canvas id="icon96" width="96" height="96"></canvas>
+    <button onclick="downloadIcon(96)">Download 96x96</button>
+  </div>
+  
+  <div class="icon-set">
+    <h2>128x128</h2>
+    <canvas id="icon128" width="128" height="128"></canvas>
+    <button onclick="downloadIcon(128)">Download 128x128</button>
+  </div>
+  
+  <script>
+    function drawIcon(canvas, size) {
+      const ctx = canvas.getContext('2d');
+      
+      // Clear canvas
+      ctx.clearRect(0, 0, size, size);
+      
+      // Draw rounded rectangle background
+      const radius = size * 0.15;
+      ctx.fillStyle = '#0066cc';
+      ctx.beginPath();
+      ctx.moveTo(radius, 0);
+      ctx.lineTo(size - radius, 0);
+      ctx.quadraticCurveTo(size, 0, size, radius);
+      ctx.lineTo(size, size - radius);
+      ctx.quadraticCurveTo(size, size, size - radius, size);
+      ctx.lineTo(radius, size);
+      ctx.quadraticCurveTo(0, size, 0, size - radius);
+      ctx.lineTo(0, radius);
+      ctx.quadraticCurveTo(0, 0, radius, 0);
+      ctx.closePath();
+      ctx.fill();
+      
+      // Draw "P" text
+      ctx.fillStyle = 'white';
+      ctx.font = `bold ${size * 0.4}px Arial`;
+      ctx.textAlign = 'center';
+      ctx.textBaseline = 'middle';
+      ctx.fillText('P', size / 2, size / 2);
+    }
+    
+    function downloadIcon(size) {
+      const canvas = document.getElementById(`icon${size}`);
+      const link = document.createElement('a');
+      link.download = `icon-${size}.png`;
+      link.href = canvas.toDataURL('image/png');
+      link.click();
+    }
+    
+    // Draw all icons on page load
+    window.addEventListener('load', () => {
+      drawIcon(document.getElementById('icon16'), 16);
+      drawIcon(document.getElementById('icon48'), 48);
+      drawIcon(document.getElementById('icon96'), 96);
+      drawIcon(document.getElementById('icon128'), 128);
+    });
+  </script>
+</body>
+</html>
+

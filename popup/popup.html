@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Paizo Store Pagination Settings</title>
+  <link rel="stylesheet" href="popup.css">
+</head>
+<body>
+  <div class="container">
+    <h1>Paizo Store Pagination</h1>
+    <p class="description">Set the number of products to display per page</p>
+    
+    <div class="form-group">
+      <label for="productsPerPage">Products per page:</label>
+      <input 
+        type="number" 
+        id="productsPerPage" 
+        min="1" 
+        max="100" 
+        value="12"
+        aria-label="Number of products per page"
+      >
+    </div>
+    
+    <div class="current-setting">
+      <span>Current setting: </span>
+      <span id="currentValue">12</span>
+    </div>
+    
+    <div class="button-group">
+      <button id="saveButton" class="btn btn-primary">Save</button>
+      <button id="resetButton" class="btn btn-secondary">Reset to Default (12)</button>
+    </div>
+    
+    <div id="statusMessage" class="status-message" role="status" aria-live="polite"></div>
+  </div>
+  
+  <script src="popup.js"></script>
+</body>
+</html>
+
